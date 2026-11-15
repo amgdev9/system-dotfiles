@@ -4,7 +4,7 @@ EFI_PART_NUMBER=1
 
 timedatectl
 
-pacstrap -K /mnt base base-devel linux linux-firmware amd-ucode neovim tmux alacritty networkmanager man-db man-pages texinfo sudo sbctl podman hyprland hyprlock swaybg wofi brightnessctl waybar pipewire pipewire-audio pipewire-pulse pipewire-alsa pipewire-jack bluez bluez-utils git htop rclone wl-clipboard grim bind ttf-hack-nerd ttf-liberation noto-fonts-emoji xdg-desktop-portal-hyprland xdg-desktop-portal-gtk bash-completion flatpak efibootmgr openssh wget hypridle bluetui vulkan-radeon powertop
+pacstrap -K /mnt base base-devel linux linux-firmware amd-ucode neovim tmux alacritty networkmanager man-db man-pages texinfo sudo sbctl podman hyprland hyprlock swaybg wofi brightnessctl waybar pipewire pipewire-audio pipewire-pulse pipewire-alsa pipewire-jack bluez bluez-utils git htop rclone wl-clipboard grim bind ttf-hack-nerd ttf-liberation noto-fonts-emoji xdg-desktop-portal-hyprland xdg-desktop-portal-gtk bash-completion flatpak efibootmgr openssh wget hypridle bluetui vulkan-radeon powertop tlp
 genfstab -U /mnt >> /mnt/etc/fstab
 
 rm -rf /mnt/efi/EFI/Linux
@@ -22,6 +22,7 @@ hwclock --systohc
 
 systemctl enable NetworkManager
 systemctl enable bluetooth
+systemctl enable tlp
 systemctl mask dev-tpmrm0.device
 systemctl mask dev-tpm0.device
 
