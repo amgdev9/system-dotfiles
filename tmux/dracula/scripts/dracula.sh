@@ -128,8 +128,8 @@ main() {
       flags=""
       current_flags="";;
     true)
-      flags="#{?window_flags,#[fg=${dark_purple}]#{window_flags},}"
-      current_flags="#{?window_flags,#[fg=${light_purple}]#{window_flags},}"
+      flags="#{?window_bell_flag,#[fg=${red}] !,}"
+      current_flags="#{?window_bell_flag,#[fg=${red}] !,}"
   esac
 
   # sets refresh interval to every 5 seconds
