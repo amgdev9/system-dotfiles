@@ -102,7 +102,7 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 10%+"))
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"))
 
-hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("grim - | wl-copy"))
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen(1), { dont_inhibit = true })
 
 local clearCmd = 'printf "" | wl-copy && printf "" | wl-copy --primary && hyprctl notify -1 5000 "rgb(ff1ea3)" "fontsize:24 Clipboard cleared!"'
