@@ -2,4 +2,4 @@
 - Remove unneeded boot entries with efibootmgr
 - Connect to internet using iwd
 - Format partitions and mount them in /mnt and /mnt/efi
-- Run `./install.sh` script
+- Run `./install.sh <host>` script (e.g. `./install.sh amg-pc` or `./install.sh amg-laptop`)
