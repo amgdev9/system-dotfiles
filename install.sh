@@ -24,6 +24,7 @@ if [ "${1:-}" = "--chroot" ]; then
     passwd amg
 
     su amg -c "flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo"
+    su amg -c "flatpak --user remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo"
     flatpak remote-delete --system flathub 2>/dev/null || true
     flatpak override --user --no-talk-name=org.freedesktop.ScreenSaver --no-talk-name=org.freedesktop.UDisks2
     flatpak override --user --nofilesystem=xdg-download
