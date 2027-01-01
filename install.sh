@@ -9,7 +9,7 @@ if [ "${1:-}" = "--chroot" ]; then
 
     ln -sf /usr/share/zoneinfo/Europe/Madrid /etc/localtime
     hwclock --systohc
-
+    
     systemctl enable NetworkManager
     systemctl enable bluetooth
     if declare -F host_setup >/dev/null; then
@@ -33,9 +33,15 @@ if [ "${1:-}" = "--chroot" ]; then
     flatpak override --user --filesystem=/home/amg/Workspace
 
     ./push.sh "$HOST"
-
+    
     locale-gen
     mkinitcpio -P
+
+    curl -fsSLO 'https://pacman.ladybird.org/ladybird.asc'
+    pacman-key --add 'ladybird.asc'
+    pacman-key --lsign-key 550627EF1D1AC4D98BE05171A91E4BECC1DB2672
+    rm ladybird.asc
+    pacman -Syu ladybird
 
     echo "Done, review /etc/cmdline.d/root.conf"
     exit 0

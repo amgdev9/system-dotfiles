@@ -92,6 +92,7 @@ pull_file /etc/locale.gen system/root/etc/locale.gen "$HOST_DIR/root/etc/locale.
 pull_file /etc/mkinitcpio.conf system/root/etc/mkinitcpio.conf "$HOST_DIR/root/etc/mkinitcpio.conf"
 pull_file /etc/resolv.conf system/root/etc/resolv.conf "$HOST_DIR/root/etc/resolv.conf"
 pull_file /etc/vconsole.conf system/root/etc/vconsole.conf "$HOST_DIR/root/etc/vconsole.conf"
+pull_file /etc/pacman.conf system/root/etc/pacman.conf "$HOST_DIR/root/etc/pacman.conf"
 pull_file /etc/locale.conf system/root/etc/locale.conf "$HOST_DIR/root/etc/locale.conf"
 
 pull_dir /etc/brave/policies/managed system/root/etc/brave/policies/managed "$HOST_DIR/root/etc/brave/policies/managed"

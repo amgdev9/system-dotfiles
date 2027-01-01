@@ -44,6 +44,7 @@ chattr -i /etc/resolv.conf 2>/dev/null || true
 cp -f system/root/etc/resolv.conf /etc
 chattr +i /etc/resolv.conf 2>/dev/null || true
 cp -f system/root/etc/vconsole.conf /etc
+cp -f system/root/etc/pacman.conf /etc
 cp -f system/root/etc/locale.conf /etc
 
 mkdir -p /etc/brave/policies
